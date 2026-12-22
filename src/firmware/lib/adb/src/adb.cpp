@@ -35,10 +35,8 @@
 #include "bithacks.h"
 #include "math.h"
 
-#if QUOKKADB
 #include "rp2040_serial.h"
 using rp2040_serial::Serial;
-#endif
 
 uint8_t mouse_addr = MOUSE_DEFAULT_ADDR;
 uint8_t kbd_addr = KBD_DEFAULT_ADDR;
