@@ -5,9 +5,6 @@ HIDHopper ADB is a modified (forked) version of adbuino and QuokkADB.  It is a R
 # The Name
 HIDHopper comes from the USB "HID" standard, for Human Interface Device.  Hopper just sounded right after HID.
 
-# Picture
-![HIDHopper_ADB Hardware Image](images/HIDHopper_Front_WithHat.jpg)
-
 # Usage
 See the file [doc/HIDHopper.md](https://github.com/TechByAndroda/HIDHopper_ADB/blob/master/doc/HIDHopper.md) for more full documentation
 
@@ -28,6 +25,8 @@ See the file [doc/HIDHopper.md](https://github.com/TechByAndroda/HIDHopper_ADB/b
       - Best to connect before startup, that always works
 
 # Background
+
+This repo is a fork of [HIDHopper ADB](https://github.com/TechByAndroda/HIDHopper_ADB). The HIDHopper board design files are in that repo, not in this one.
 
 This is a fork of Difegue's version of the [adbuino](https://github.com/Difegue/Chaotic-Realm), which was a modified version of [bbraun's](http://synack.net/svn/adbduino/) PS/2 to ADB arduino sketch, with some extra code added to alleviate issues with his own PS/2 keyboard.  For Difegue's original write-up, please read more info [here.](https://tvc-16.science/adbuino-ps2.html).
 

@@ -26,9 +26,7 @@ Every HIDHopper ADB device comes with:
 * An ADB Soft Power-on Button
 * A button for use in entering Firmware Update mode
 
-![HIDHopper ADB Front Picture](../images/HIDHopper_Front_WithHat.jpg)
-![HIDHopper ADB Back Picture](../images/HIDHopper_Back_WithHat.jpg)
-![HIDHopper ADB Back Picture](../images/HIDHopper_ADB_Buttons.jpg)
+Photos of the HIDHopper board are in the [HIDHopper ADB repo](https://github.com/TechByAndroda/HIDHopper_ADB).
 
 
 # Compatibility
