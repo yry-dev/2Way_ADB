@@ -30,3 +30,7 @@ fp-info-cache
 images/.DS_Store
 .DS_Store
 build/
+
+# Arduino build output
+dist/
+.arduino/

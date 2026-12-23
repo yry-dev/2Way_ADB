@@ -1,4 +1,6 @@
 # HIDHopper
+> **Status:** the firmware now builds for the Seeed Studio XIAO RP2350. The "Flashing Firmware Updates" and "Compiling" sections are current. The other sections still describe the HIDHopper board.
+
 A fork of adbuino / QuokkADB, HIDHopper ADB is a USB keyboard and mouse translator which converts USB signaling to Apple's vintage ADB standard.
 This is for USB to ADB, and not currently the other way around.
 
@@ -51,13 +53,10 @@ The firmware version can be found by opening up an empty text document or progra
 Press `Ctrl + Shift + CapsLock + V` and the firmware version will be ghost typed.
 
 ## Flashing Firmware Updates
-1. Turn off your Mac, and un-plug HIDHopper once the system is fully off
-2. Remove any USB Hub Hat which may be installed
-3. Press and hold the button by the micro-USB port while plugging in a micro-USB cable to your host machine (release the button after plugging into host machine)
-3a. Note that this must be a micro-USB Data Cable and not power-only
-4. Download the updated firmware from the Firmware Releases section
-5. Drag and drop the ".uf2" file onto the rpi-rp2 USB device which appeared after step 3
-5a. rpi-rp2 is NOT actually a USB storage device, it's the Pico stick emulating a USB device for ease of firmware installation
+1. Turn off your Mac. Disconnect the converter when the Mac is fully off.
+2. Hold the BOOT button on the XIAO RP2350 and connect its USB-C socket to your computer with a data cable. Then release the button.
+3. An "RP2350" drive appears on your computer. It is the bootloader of the XIAO RP2350, not a storage device.
+4. Drag the `.uf2` file onto that drive. The XIAO RP2350 restarts when the copy is complete.
 
 ## Current Status
  - Caps Lock with keyboard LED caps lock indicator working
@@ -105,14 +104,9 @@ Inserting a new mouse:
  - Some USB hubs do not seem to work.
 
 ## Compiling
-Pre-requisites: ARM cross compiling tools
+Prerequisites: `arduino-cli` and `make`, on macOS or Linux.
 
 Steps:
-1. Download the pico sdk: https://github.com/raspberrypi/pico-sdk
-2. set `$PICO_SDK_PATH` to that directory
-3. change to the directory in this repo to `src/firmware`
-4. `mkdir build`
-5. `cd build`
-6. `cmake ..`
-7. `make`
-8. .uf2, .bin, and .elf files should be in `src/firmware/build/src`
+1. From the top level of this repo, run `make setup` once. It installs the arduino-pico core and the USB libraries.
+2. Run `make build`. The `.uf2`, `.bin`, and `.elf` files are in `dist/`.
+3. Run `make upload PORT=<port>` to flash over USB. Run `arduino-cli board list` to find the port.

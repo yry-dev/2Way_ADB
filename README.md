@@ -1,5 +1,7 @@
 # HIDHopper ADB
 
+> **Status:** this fork is becoming 2Way ADB, which runs on a Seeed Studio XIAO RP2350 on a new carrier board. The build and flash steps below are current. The other sections still describe the HIDHopper board and its Raspberry Pi Pico. See `GLOSSARY.md` and `docs/adr/` for the new design.
+
 HIDHopper ADB is a modified (forked) version of adbuino and QuokkADB.  It is a Raspberry Pi Pico based hardware device which converts USB keyboard and mouse inputs to the Apple Desktop Bus (ADB) standard.
 
 # The Name
@@ -30,27 +32,20 @@ This repo is a fork of [HIDHopper ADB](https://github.com/TechByAndroda/HIDHoppe
 
 This is a fork of Difegue's version of the [adbuino](https://github.com/Difegue/Chaotic-Realm), which was a modified version of [bbraun's](http://synack.net/svn/adbduino/) PS/2 to ADB arduino sketch, with some extra code added to alleviate issues with his own PS/2 keyboard.  For Difegue's original write-up, please read more info [here.](https://tvc-16.science/adbuino-ps2.html).
 
-# How to build and flash HIDHopper ADB
+# How to build and flash the firmware
 
-Note: This software is intended to be compiled in an Ubuntu Linux environment.
+The firmware is an Arduino sketch for the Seeed Studio XIAO RP2350. It builds with `arduino-cli` and the arduino-pico core. The build runs on macOS and Linux.
 
-- Install the Raspberry Pi Pico SDK (https://github.com/raspberrypi/pico-sdk)
-- Set the `$PICO_SDK_PATH` environment variable to your pico-sdk directory
-- Open a Terminal and "cd" into this project
-- From the top level of this project, "cd" to the `src/firmware` folder
-- In Terminal, execute the following commands from the above `src/firmware` folder:
-  - `mkdir build`
-  - `cd build`
-  - `cmake ..`
-  - `make`
-- The build outputs (.uf2, .bin, .elf, etc) will be placed in this folder (path is from the top level of the project):
-  - `src/firmware/build/src`
-- Next, plug the micro-USB side of a USB cable into HIDHopper
-- Press the button which is near the micro-USB port
-- While holding down the button, plug the USB cable into your computer (then release the button after plugging in)
-- You should see an "RPI-RP2" mass storage device appear on your computer
-- Drag the ".uf2" file onto that mass storage device
-- Once the mass storage device disappears, wait 10 seconds and then you are free to unplug
+1. Install `arduino-cli` and `make`.
+2. From the top level of this project, run `make setup` once. It installs the arduino-pico core and the USB libraries.
+3. Run `make build`. The build writes the `.uf2`, `.bin`, and `.elf` files to `dist/`.
+4. To flash over USB, connect the XIAO RP2350 to your computer through its USB-C socket and run `make upload PORT=<port>`. Run `arduino-cli board list` to find the port.
+
+To flash by hand:
+
+1. Hold the BOOT button on the XIAO RP2350 and connect its USB-C socket to your computer. Then release the button.
+2. An "RP2350" drive appears on your computer.
+3. Drag `dist/twoway-adb.ino.uf2` onto that drive. The XIAO RP2350 restarts when the copy is complete.
 
 # References
 ![ADB Pinout](images/adb_pinout.png)
