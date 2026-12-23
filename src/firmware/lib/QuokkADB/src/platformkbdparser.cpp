@@ -35,10 +35,8 @@
 #include "hardware/pio.h"
 #include <tusb.h>
 
-#if QUOKKADB
 #include "rp2040_serial.h"
 using rp2040_serial::Serial;
-#endif
 
 #define MAIN_PIO pio0
 #define PWR_SM 0

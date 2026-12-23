@@ -29,10 +29,8 @@
 #include "adbregisters.h"
 #include "usb_hid_keys.h"
 
-#ifdef QUOKKADB
 #include "rp2040_serial.h"
 using rp2040_serial::Serial;
-#endif
 
 extern bool global_debug;
 

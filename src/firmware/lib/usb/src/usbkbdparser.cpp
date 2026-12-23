@@ -29,10 +29,8 @@
 #include "adbregisters.h"
 #include "usb_hid_keys.h"
 
-#ifdef QUOKKADB
 #include "rp2040_serial.h"
 using rp2040_serial::Serial;
-#endif
 
 extern bool global_debug;
 
@@ -55,12 +53,9 @@ void KbdRptParser::Reset(void)
         free(m_keyboard_events.dequeue());
     }
 
-    // QuokkADB handles keyboard LEDs directly
-    // ADBuino toggles LEDs status via keypress
-    #ifdef QUOKKADB
+    // The platform layer handles keyboard LEDs directly
     kbdLockingKeys.bLeds = 0x00;
     SetUSBkeyboardLEDs(false, false, false);
-    #endif 
 }
 
 void KbdRptParser::PrintKey(uint8_t m, uint8_t key)
@@ -73,11 +68,7 @@ void KbdRptParser::PrintKey(uint8_t m, uint8_t key)
     Serial.print((mod.bmLeftGUI == 1) ? "G" : " ");
 
     Serial.print(" >");
-    #ifdef ADBIUNO
-        PrintHex<uint8_t>(key, 0x80);
-    #elif QUOKKADB
-        Serial.print(key, HEX);
-    #endif
+    Serial.print(key, HEX);
     Serial.print("< ");
 
     Serial.print((mod.bmRightCtrl == 1) ? "C" : " ");
