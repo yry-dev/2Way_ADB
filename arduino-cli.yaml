@@ -1,0 +1,10 @@
+board_manager:
+  additional_urls:
+    - https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+
+# Keep this repo's libraries out of the shared Arduino user folder.
+directories:
+  user: .arduino
+
+sketch:
+  always_export_binaries: true
